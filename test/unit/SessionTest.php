@@ -9,7 +9,7 @@ use Laminas\Cache\Storage\Adapter\SessionOptions;
 use Laminas\Session\Container as SessionContainer;
 
 /**
- * @template-extends AbstractCommonAdapterTest<Session,SessionOptions>
+ * @template-extends AbstractCommonAdapterTest<SessionOptions,Session>
  */
 final class SessionTest extends AbstractCommonAdapterTest
 {
@@ -33,5 +33,15 @@ final class SessionTest extends AbstractCommonAdapterTest
 
         $_SESSION = [];
         SessionContainer::setDefaultManager(null);
+    }
+
+    public function testSetGetHasAndRemoveItemWithoutNamespace(): void
+    {
+        $this->markTestSkipped('laminas/laminas-session:^3 does not allow empty container keys');
+    }
+
+    public function testSetGetHasAndRemoveItemsWithoutNamespace(): void
+    {
+        $this->markTestSkipped('laminas/laminas-session:^3 does not allow empty container keys');
     }
 }
