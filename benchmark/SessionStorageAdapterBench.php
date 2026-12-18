@@ -8,16 +8,18 @@ use Laminas\Cache\Storage\Adapter\Benchmark\AbstractStorageAdapterBenchmark;
 use Laminas\Cache\Storage\Adapter\Session;
 use Laminas\Cache\Storage\Adapter\SessionOptions;
 use Laminas\Session\Container as SessionContainer;
-use PhpBench\Benchmark\Metadata\Annotations\Iterations;
-use PhpBench\Benchmark\Metadata\Annotations\Revs;
-use PhpBench\Benchmark\Metadata\Annotations\Warmup;
+use PhpBench\Attributes\Iterations;
+use PhpBench\Attributes\Revs;
+use PhpBench\Attributes\Warmup;
 
 /**
- * @Revs(100)
- * @Iterations(10)
- * @Warmup(1)
+ * @template-extends AbstractStorageAdapterBenchmark<SessionOptions>
  */
-class SessionStorageAdapterBench extends AbstractStorageAdapterBenchmark
+
+#[Revs(100)]
+#[Iterations(10)]
+#[Warmup(1)]
+final class SessionStorageAdapterBench extends AbstractStorageAdapterBenchmark
 {
     public function __construct()
     {
